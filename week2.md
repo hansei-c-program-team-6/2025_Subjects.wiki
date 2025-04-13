@@ -76,3 +76,26 @@
 <p><strong>컴파일러</strong>는 프로그램을 최적화하여 실행 성능이 빠른 반면, <strong>인터프리터</strong>는 개발 과정에서 더 유연하고 디버깅이 쉬운 장점이 있습니다. 각자의 장단점이 있기 때문에, 어떤 도구를 사용할지 선택은 <strong>프로그램의 목적</strong>이나 <strong>개발 환경</strong>에 따라 달라집니다.</p></body></html><!--EndFragment-->
 </body>
 </html>
+
+
+# 사용자 정의 함수
+**1. 1부터 n까지 합 구하기**
+```
+def sum_to_n(n):
+    total = 0
+    for i in range(1, n+1):
+        total += i
+    return total
+```
+**2. 숫자가 양수인지 음수인지 0인지 판별***
+```
+def check_sign(n):
+    if n > 0:
+        return "양수입니다."
+    elif n < 0:
+        return "음수입니다."
+    else:
+        return "0입니다."
+```
+**3. 
+ 
