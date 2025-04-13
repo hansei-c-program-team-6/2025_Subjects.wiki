@@ -97,5 +97,5 @@ def check_sign(n):
     else:
         return "0입니다."
 ```
-**3. 
+**3. 구구단***
  
