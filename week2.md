@@ -77,6 +77,7 @@
 </body>
 </html>
 
+-----------------------------------------------------------------------------------------------------------------------------------
 
 # 사용자 정의 함수
 **1. 1부터 n까지 합 구하기**
@@ -97,5 +98,70 @@ def check_sign(n):
     else:
         return "0입니다."
 ```
-**3. 구구단***
- 
+**3. 구구단**
+```
+def gugudan(n):
+    for i in range(1, 10):
+        print(f"{n} x {i} = {n * i}")
+```
+**4. 숫자를 입력 받고 3의 배수인지, 5의 배수인지, 둘 다 포함되는지 판단**
+```
+def check_multiple(n):
+    if n % 3 == 0 and n % 5 == 0:
+        return "3과 5의 공배수"
+    elif n % 3 == 0:
+        return "3의 배수"
+    elif n % 5 == 0:
+        return "5의 배수"
+    else:
+        return "해당 없음"
+```
+**5. 리스트에서 음수만 골라 반환**
+```
+def get_negatives(lst):
+    negatives = []
+    for num in lst:
+        if num < 0:
+            negatives.append(num)
+    return negatives
+```
+**6. 주어진 숫자 리스트의 평균 계산**
+```
+def calculate_average(numbers):
+    if len(numbers) == 0:
+        return 0
+    return sum(numbers) / len(numbers)
+```
+**7. 짝수인지 홀수인지 판단**
+```
+def even_or_odd(n):
+    if n % 2 == 0:
+        return "짝수"
+    else:
+        return "홀수"
+```
+**8. 소수 판별 함수**
+```
+def is_prime(n):
+    if n < 2:
+        return False
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0:
+            return False
+    return True
+```
+**9. 문자열에서 가장 긴 단어를 찾는 함수**
+```
+def longest_word(text):
+    words = text.split()
+    return max(words, key=len)
+```
+**10. 두 수의 최소 공배수를 구하는 함수**
+```
+def lcm(a, b):
+    def gcd(x, y):
+        while y:
+            x, y = y, x % y
+        return x
+    return abs(a * b) // gcd(a, b)
+```
