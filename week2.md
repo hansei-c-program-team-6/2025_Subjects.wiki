@@ -82,86 +82,119 @@
 # 사용자 정의 함수
 **1. 1부터 n까지 합 구하기**
 ```
-def sum_to_n(n):
-    total = 0
-    for i in range(1, n+1):
-        total += i
-    return total
+const char* check_sign(int n) {
+    if (n > 0)
+        return "양수입니다.";
+    else if (n < 0)
+        return "음수입니다.";
+    else
+        return "0입니다.";
+}
 ```
 **2. 숫자가 양수인지 음수인지 0인지 판별***
 ```
-def check_sign(n):
-    if n > 0:
-        return "양수입니다."
-    elif n < 0:
-        return "음수입니다."
-    else:
-        return "0입니다."
+const char* check_sign(int n) {
+    if (n > 0)
+        return "양수입니다.";
+    else if (n < 0)
+        return "음수입니다.";
+    else
+        return "0입니다.";
+}
 ```
 **3. 구구단**
 ```
-def gugudan(n):
-    for i in range(1, 10):
-        print(f"{n} x {i} = {n * i}")
+void gugudan(int n) {
+    for (int i = 1; i <= 9; i++) {
+        printf("%d x %d = %d\n", n, i, n * i);
+    }
+}
 ```
 **4. 숫자를 입력 받고 3의 배수인지, 5의 배수인지, 둘 다 포함되는지 판단**
 ```
-def check_multiple(n):
-    if n % 3 == 0 and n % 5 == 0:
-        return "3과 5의 공배수"
-    elif n % 3 == 0:
-        return "3의 배수"
-    elif n % 5 == 0:
-        return "5의 배수"
-    else:
-        return "해당 없음"
+const char* check_multiple(int n) {
+    if (n % 3 == 0 && n % 5 == 0)
+        return "3과 5의 공배수";
+    else if (n % 3 == 0)
+        return "3의 배수";
+    else if (n % 5 == 0)
+        return "5의 배수";
+    else
+        return "해당 없음";
 ```
 **5. 리스트에서 음수만 골라 반환**
 ```
-def get_negatives(lst):
-    negatives = []
-    for num in lst:
-        if num < 0:
-            negatives.append(num)
-    return negatives
+int get_negatives(int* input, int size, int* output) {
+    int count = 0;
+    for (int i = 0; i < size; i++) {
+        if (input[i] < 0) {
+            output[count++] = input[i];
+        }
+    }
+    return count; // 음수 개수 반환
+}
 ```
 **6. 주어진 숫자 리스트의 평균 계산**
 ```
-def calculate_average(numbers):
-    if len(numbers) == 0:
-        return 0
-    return sum(numbers) / len(numbers)
+double calculate_average(int* numbers, int size) {
+    if (size == 0) return 0.0;
+    
+    int sum = 0;
+    for (int i = 0; i < size; i++) {
+        sum += numbers[i];
+    }
+    return (double)sum / size;
+}
 ```
 **7. 짝수인지 홀수인지 판단**
 ```
-def even_or_odd(n):
-    if n % 2 == 0:
-        return "짝수"
-    else:
-        return "홀수"
+const char* even_or_odd(int n) {
+    return (n % 2 == 0) ? "짝수" : "홀수";
+}
 ```
 **8. 소수 판별 함수**
 ```
-def is_prime(n):
-    if n < 2:
-        return False
-    for i in range(2, int(n ** 0.5) + 1):
-        if n % i == 0:
-            return False
-    return True
+int is_prime(int n) {
+    if (n < 2) return 0;
+    for (int i = 2; i * i <= n; i++) {
+        if (n % i == 0) return 0;
+    }
+    return 1;
+}
 ```
 **9. 문자열에서 가장 긴 단어를 찾는 함수**
 ```
-def longest_word(text):
-    words = text.split()
-    return max(words, key=len)
+#include <string.h>
+
+void longest_word(const char* text, char* result) {
+    char temp[1000];
+    strcpy(temp, text);
+
+    char* token = strtok(temp, " ");
+    int max_len = 0;
+
+    while (token != NULL) {
+        int len = strlen(token);
+        if (len > max_len) {
+            max_len = len;
+            strcpy(result, token);
+        }
+        token = strtok(NULL, " ");
+    }
+}
 ```
 **10. 두 수의 최소 공배수를 구하는 함수**
 ```
-def lcm(a, b):
-    def gcd(x, y):
-        while y:
-            x, y = y, x % y
-        return x
-    return abs(a * b) // gcd(a, b)
+int gcd(int a, int b) {
+    while (b != 0) {
+        int tmp = a % b;
+        a = b;
+        b = tmp;
+    }
+    return a;
+}
+
+int lcm(int a, int b) {
+    return (a * b) / gcd(a, b);
+}
 ```
