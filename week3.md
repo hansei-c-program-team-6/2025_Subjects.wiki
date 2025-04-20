@@ -98,6 +98,7 @@ void add(int aa, int bb, int* rr);  // aa, bb는 입력 / rr은 출력
 
 1. 포인터를 이용해 값을 변경하는 함수
 ```
+```
 #include <stdio.h>
 
 void changeValue(int *ptr) {
