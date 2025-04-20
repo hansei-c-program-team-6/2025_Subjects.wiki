@@ -89,3 +89,213 @@ c
 복사
 편집
 void add(int aa, int bb, int* rr);  // aa, bb는 입력 / rr은 출력
+
+
+💡 포인터 함수란?
+포인터를 사용하여 데이터를 직접 참조하고 수정할 수 있는 함수입니다. 일반 변수처럼 데이터를 복사하는 것이 아니라, 메모리 주소를 이용해 직접 접근하는 방식이죠. 이를 활용하면 효율적인 메모리 관리가 가능하고 코드 실행 속도를 높일 수 있어요!
+
+📌 간단한 포인터 함수 예제
+
+1. 포인터를 이용해 값을 변경하는 함수
+'''
+#include <stdio.h>
+
+void changeValue(int *ptr) {
+    *ptr = 100;  // 포인터를 통해 변수 값을 변경
+}
+
+int main() {
+    int num = 10;
+    printf("Before: %d\n", num);
+    changeValue(&num);
+    printf("After: %d\n", num);
+    return 0;
+}
+'''
+2. 포인터를 이용한 배열 출력
+'''
+#include <stdio.h>
+
+void printArray(int *arr, int size) {
+    for (int i = 0; i < size; i++) {
+        printf("%d ", *(arr + i));  // 포인터를 이용한 배열 접근
+    }
+    printf("\n");
+}
+
+int main() {
+    int numbers[] = {1, 2, 3, 4, 5};
+    int size = sizeof(numbers) / sizeof(numbers[0]);
+    
+    printArray(numbers, size);
+    return 0;
+}
+'''
+3. 포인터를 이용해 두 변수의 값을 교환하는 함수
+'''
+#include <stdio.h>
+
+void swap(int *a, int *b) {
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+int main() {
+    int x = 10, y = 20;
+    printf("Before swap: x = %d, y = %d\n", x, y);
+    swap(&x, &y);
+    printf("After swap: x = %d, y = %d\n", x, y);
+    return 0;
+}
+'''
+4. 포인터를 이용해 문자열 길이 계산
+'''
+#include <stdio.h>
+
+int stringLength(const char *str) {
+    int length = 0;
+    while (*str) {
+        length++;
+        str++;
+    }
+    return length;
+}
+
+int main() {
+    char text[] = "Hello, world!";
+    printf("String length: %d\n", stringLength(text));
+    return 0;
+}
+'''
+5. 포인터를 이용해 배열 요소 합 구하기
+'''
+#include <stdio.h>
+
+int sumArray(int *arr, int size) {
+    int sum = 0;
+    for (int i = 0; i < size; i++) {
+        sum += *(arr + i);
+    }
+    return sum;
+}
+
+int main() {
+    int numbers[] = {1, 2, 3, 4, 5};
+    int size = sizeof(numbers) / sizeof(numbers[0]);
+    printf("Sum: %d\n", sumArray(numbers, size));
+    return 0;
+}
+'''
+6.포인터를 이용한 배열 정렬
+'''
+#include <stdio.h>
+
+void sortArray(int *arr, int size) {
+    for (int i = 0; i < size - 1; i++) {
+        for (int j = i + 1; j < size; j++) {
+            if (*(arr + i) > *(arr + j)) {
+                int temp = *(arr + i);
+                *(arr + i) = *(arr + j);
+                *(arr + j) = temp;
+            }
+        }
+    }
+}
+
+int main() {
+    int arr[] = {5, 3, 8, 1, 2};
+    int size = sizeof(arr) / sizeof(arr[0]);
+    sortArray(arr, size);
+    for (int i = 0; i < size; i++) {
+        printf("%d ", arr[i]);
+    }
+    return 0;
+}
+'''
+7.포인터를 이용해 문자열 복사
+'''
+#include <stdio.h>
+
+void copyString(char *dest, const char *src) {
+    while ((*dest++ = *src++));
+}
+
+int main() {
+    char src[] = "Hello";
+    char dest[20];
+    copyString(dest, src);
+    printf("Copied string: %s\n", dest);
+    return 0;
+}
+'''
+8.연결 리스트에서 노드 출력
+'''
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct Node {
+    int data;
+    struct Node* next;
+} Node;
+
+void printLinkedList(Node* head) {
+    while (head) {
+        printf("%d -> ", head->data);
+        head = head->next;
+    }
+    printf("NULL\n");
+}
+
+int main() {
+    Node* head = malloc(sizeof(Node));
+    head->data = 1;
+    head->next = malloc(sizeof(Node));
+    head->next->data = 2;
+    head->next->next = NULL;
+
+    printLinkedList(head);
+
+    free(head->next);
+    free(head);
+
+    return 0;
+}
+'''
+9.포인터를 이용해 특정 값 찾기
+'''
+#include <stdio.h>
+
+int findValue(int *arr, int size, int target) {
+    for (int i = 0; i < size; i++) {
+        if (*(arr + i) == target) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+int main() {
+    int arr[] = {3, 7, 2, 5, 8};
+    int size = sizeof(arr) / sizeof(arr[0]);
+    int target = 5;
+    
+    int index = findValue(arr, size, target);
+    if (index != -1) {
+        printf("Value %d found at index %d\n", target, index);
+    } else {
+        printf("Value not found\n");
+    }
+    return 0;
+}
+'''
+10.소수 확인
+'''
+bool isPrime(int num) {
+    if (num <= 1) return false;
+    for (int i = 2; i <= num / 2; i++) {
+        if (num % i == 0) return false;
+    }
+    return true;
+}
+'''
