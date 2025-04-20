@@ -97,7 +97,7 @@ void add(int aa, int bb, int* rr);  // aa, bb는 입력 / rr은 출력
 📌 간단한 포인터 함수 예제
 
 1. 포인터를 이용해 값을 변경하는 함수
-'''
+```
 #include <stdio.h>
 
 void changeValue(int *ptr) {
@@ -111,9 +111,9 @@ int main() {
     printf("After: %d\n", num);
     return 0;
 }
-'''
+```
 2. 포인터를 이용한 배열 출력
-'''
+```
 #include <stdio.h>
 
 void printArray(int *arr, int size) {
@@ -130,9 +130,9 @@ int main() {
     printArray(numbers, size);
     return 0;
 }
-'''
+```
 3. 포인터를 이용해 두 변수의 값을 교환하는 함수
-'''
+```
 #include <stdio.h>
 
 void swap(int *a, int *b) {
@@ -148,9 +148,9 @@ int main() {
     printf("After swap: x = %d, y = %d\n", x, y);
     return 0;
 }
-'''
+```
 4. 포인터를 이용해 문자열 길이 계산
-'''
+```
 #include <stdio.h>
 
 int stringLength(const char *str) {
@@ -167,9 +167,9 @@ int main() {
     printf("String length: %d\n", stringLength(text));
     return 0;
 }
-'''
+```
 5. 포인터를 이용해 배열 요소 합 구하기
-'''
+```
 #include <stdio.h>
 
 int sumArray(int *arr, int size) {
@@ -186,9 +186,9 @@ int main() {
     printf("Sum: %d\n", sumArray(numbers, size));
     return 0;
 }
-'''
+```
 6.포인터를 이용한 배열 정렬
-'''
+```
 #include <stdio.h>
 
 void sortArray(int *arr, int size) {
@@ -212,9 +212,9 @@ int main() {
     }
     return 0;
 }
-'''
+```
 7.포인터를 이용해 문자열 복사
-'''
+```
 #include <stdio.h>
 
 void copyString(char *dest, const char *src) {
@@ -228,9 +228,9 @@ int main() {
     printf("Copied string: %s\n", dest);
     return 0;
 }
-'''
+```
 8.연결 리스트에서 노드 출력
-'''
+```
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -261,9 +261,9 @@ int main() {
 
     return 0;
 }
-'''
+```
 9.포인터를 이용해 특정 값 찾기
-'''
+```
 #include <stdio.h>
 
 int findValue(int *arr, int size, int target) {
@@ -288,9 +288,9 @@ int main() {
     }
     return 0;
 }
-'''
+```
 10.소수 확인
-'''
+```
 bool isPrime(int num) {
     if (num <= 1) return false;
     for (int i = 2; i <= num / 2; i++) {
@@ -298,4 +298,4 @@ bool isPrime(int num) {
     }
     return true;
 }
-'''
+```
