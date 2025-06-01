@@ -1,4 +1,4 @@
-<두 직선에 한 접점을 구하는 코드?
+<두 직선에 한 접점을 구하는 코드>
 
 #define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
